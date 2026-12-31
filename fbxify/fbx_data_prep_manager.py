@@ -135,8 +135,8 @@ class FbxDataPrepManager:
             if use_root_motion:
                 root_motions[person_id] = []
         
-        # Process each frame
-        for frame_index_str, frame_data in estimation_results.items():
+        # Process each frame in number order
+        for frame_index_str, frame_data in sorted(estimation_results.items(), key=lambda item: int(item[0])):
             frame_index = int(frame_index_str)
             
             # Skip empty frames
